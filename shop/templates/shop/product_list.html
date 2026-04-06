@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>B2B Mall 상품 목록</title>
+</head>
+<body>
+        <p>{{ request.user.username }} 님 환영합니다</p>
+
+    <form action="/logout/" method="post">
+        {% csrf_token %}
+        <button type="submit">로그아웃</button>
+    </form>
+
+    <h1>상품 목록</h1>
+    <ul>
+        {% for product in products %}
+            <li>
+                <strong>{{ product.name }}</strong> - {{ product.description }} - {{ product.price }}원
+            </li>
+        {% empty %}
+            <li>등록된 상품이 없습니다.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
